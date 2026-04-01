@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="genaker_magento_js_perf" translate="label" type="text" sortOrder="920"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Magento JS Performance</label>
+            <tab>advanced</tab>
+            <resource>Genaker_MagentoJsPerf::config</resource>
+            <group id="js" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>JavaScript</label>
+                <field id="defer_js" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Defer JavaScript (move scripts to bottom)</label>
+                    <comment><![CDATA[Moves only external &lt;script src&gt; tags (not inline) to the end of the HTML, except the RequireJS bootstrap chain. Inline scripts stay in place so require.config() keeps working. Override per-request with GET ?defer-js=true|false. Empty config defaults to Yes.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="defer_non_critical" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Add defer attribute to non-critical external scripts</label>
+                    <comment><![CDATA[Adds the HTML defer attribute to moved external scripts (analytics, chat, social SDKs). RequireJS bootstrap URLs are always excluded. Disable if third-party scripts break.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="idle_callback_timeout" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>requestIdleCallback timeout (ms)</label>
+                    <comment><![CDATA[Maximum ms before a deferred mage/apply/main or ko.applyBindings call is forced to run. Default: 2000. Lower = components appear sooner but more TBT risk; higher = less TBT but slower interactivity.]]></comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
