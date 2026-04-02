@@ -1,0 +1,39 @@
+# styles.yaml — Genaker_MagentoJsPerf
+#
+# OroInc-inspired module root config for the Tailwind Luna CSS build pipeline.
+# https://doc.oroinc.com/frontend/storefront/css/
+#
+# Place this file at the ROOT of any Magento 2 module (alongside registration.php)
+# to inject SCSS into the build without touching the theme's internal web/tailwind/
+# directory. Discovered automatically by the theme's build system via stylesYamlGlobs
+# (see packages/theme-frontend-win-luna/web/tailwind/sources.cjs).
+#
+# Keys:
+#   inputs   List of SCSS/CSS files relative to this yaml file (required to add CSS).
+#   tier     0 = base (loaded first), 1 = extensions, 2 = modules/custom (default: 2).
+#   exclude  List of glob patterns relative to this yaml to remove from the build.
+#   output   Informational only — describes where the CSS ends up (not used by build).
+#
+# Tiers control merge order:
+#   tier 0  →  web/tailwind/modules/**   (theme base)
+#   tier 1  →  web/tailwind/extensions/** (theme extensions)
+#   tier 2  →  everything else, vendor, app/code, src (default for all modules)
+#
+# Example — a module with CSS that should override theme base:
+#
+#   inputs:
+#     - view/frontend/web/css/my-overrides.scss
+#   tier: 2
+#
+# Example — exclude a legacy file that would otherwise be merged:
+#
+#   exclude:
+#     - view/frontend/web/css/legacy.scss
+#
+# This module's SCSS lives in view/frontend/web/css/js-perf.scss.
+# Add rules there for JS-performance-related CSS (deferred-init placeholders,
+# skeleton loaders, no-JS fallbacks, etc.).
+
+inputs:
+  - view/frontend/web/css/js-perf.scss
+tier: 2
